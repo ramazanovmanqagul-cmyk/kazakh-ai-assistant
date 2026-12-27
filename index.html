@@ -1,1 +1,76 @@
+<!DOCTYPE html><html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қазақша AI көмекші</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101426;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.app {
+  width: 90%;
+  max-width: 500px;
+  background: #1b2340;
+  padding: 25px;
+  border-radius: 20px;
+}
+h1 { text-align: center; color: #8da9ff; }
+#chat {
+  height: 300px;
+  overflow-y: auto;
+  background: #101426;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+input {
+  width: 70%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+}
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #647cff;
+  color: white;
+}
+.message { margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+<h1>🤖 Қазақша AI</h1>
+<div id="chat">
+<div class="message">AI: Сәлем! Мен қазақша көмекшімін. Қалай көмектесейін?</div>
+</div>
+<input id="question" placeholder="Сұрағыңды жаз...">
+<button onclick="send()">Жіберу</button>
+</div><script>
+function send() {
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const q = input.value.trim();
+  if (!q) return;
 
+  chat.innerHTML += `<div class="message">Сен: ${escapeHTML(q)}</div>`;
+  chat.innerHTML += `<div class="message">AI: Сәлем! Мен әзірге сынақ нұсқасымын. Нағыз AI моделін кейін қосамыз.</div>`;
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  })[c]);
+}
+</script></body>
+</html>
